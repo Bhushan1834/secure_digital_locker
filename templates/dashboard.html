@@ -1,0 +1,87 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<div class="dashboard-header text-center fade-in">
+    <h1><i class="fas fa-shield-alt"></i> My Secure Digital Locker</h1>
+    <p class="subtitle">Store and manage your personal documents securely</p>
+</div>
+
+<div class="dashboard-grid fade-in-up">
+    <!-- Upload Section -->
+    <div class="upload-section glass-panel">
+        <h3><i class="fas fa-cloud-upload-alt"></i> Upload New Document</h3>
+        <p class="text-muted mb-2"><small>Max size: 5MB | Allowed: PDF, JPG, PNG, DOCX</small></p>
+        
+        <form action="{{ url_for('upload_file') }}" method="POST" enctype="multipart/form-data" class="upload-form">
+            <div class="file-drop-area" id="drop-area">
+                <i class="fas fa-file-upload icon-lg"></i>
+                <p>Drag & drop file here or click to browse</p>
+                <input type="file" name="document" id="document" class="file-input" required accept=".pdf,.jpg,.jpeg,.png,.docx">
+                <span class="file-name-display" id="file-name">No file chosen</span>
+            </div>
+            
+            <button type="submit" class="btn btn-primary btn-block mt-1">
+                <i class="fas fa-upload"></i> Upload Securely
+            </button>
+        </form>
+    </div>
+
+    <!-- Documents List Section -->
+    <div class="documents-section glass-panel">
+        <h3><i class="fas fa-folder-open"></i> My Documents</h3>
+        
+        {% if documents %}
+        <div class="table-responsive">
+            <table class="documents-table">
+                <thead>
+                    <tr>
+                        <th>File Name</th>
+                        <th>Size</th>
+                        <th>Upload Date</th>
+                        <th>Actions</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for doc in documents %}
+                    <tr>
+                        <td>
+                            <div class="doc-name">
+                                {% if 'pdf' in doc.original_filename.lower() %}
+                                    <i class="fas fa-file-pdf icon-pdf"></i>
+                                {% elif 'jpg' in doc.original_filename.lower() or 'png' in doc.original_filename.lower() or 'jpeg' in doc.original_filename.lower() %}
+                                    <i class="fas fa-file-image icon-img"></i>
+                                {% elif 'docx' in doc.original_filename.lower() %}
+                                    <i class="fas fa-file-word icon-word"></i>
+                                {% else %}
+                                    <i class="fas fa-file icon-default"></i>
+                                {% endif %}
+                                <span title="{{ doc.original_filename }}">{{ doc.original_filename[:30] }}{% if doc.original_filename|length > 30 %}...{% endif %}</span>
+                            </div>
+                        </td>
+                        <td>{{ "%.2f"|format(doc.file_size / 1024 / 1024) }} MB</td>
+                        <td>{{ doc.upload_date.strftime('%Y-%m-%d %H:%M') }}</td>
+                        <td class="actions-cell">
+                            <a href="{{ url_for('download_file', doc_id=doc.id) }}" class="btn-action btn-download" title="Download">
+                                <i class="fas fa-download"></i>
+                            </a>
+                            <form action="{{ url_for('delete_file', doc_id=doc.id) }}" method="POST" class="inline-form" onsubmit="return confirm('WARNING: Are you sure you want to permanently delete this document?');">
+                                <button type="submit" class="btn-action btn-delete" title="Delete">
+                                    <i class="fas fa-trash-alt"></i>
+                                </button>
+                            </form>
+                        </td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+        {% else %}
+        <div class="empty-state">
+            <i class="fas fa-folder-minus icon-gigantic text-muted"></i>
+            <p>Your locker is empty.</p>
+            <p class="text-sm">Upload a document to get started.</p>
+        </div>
+        {% endif %}
+    </div>
+</div>
+{% endblock %}

@@ -1,0 +1,10 @@
+__pycache__/
+venv/
+env/
+.env
+.idea/
+.vscode/
+
+# Ignore uploaded files but keep the uploads directory
+uploads/*
+!uploads/.gitkeep
