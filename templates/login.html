@@ -1,35 +1,35 @@
 {% extends 'base.html' %}
-
 {% block content %}
-<div class="auth-container">
-    <div class="auth-box glass-panel">
-        <h2><i class="fas fa-sign-in-alt"></i> Login</h2>
-        <p class="subtitle">Access your secure digital locker</p>
+<div class="auth-wrapper">
+    <div class="auth-box glass-panel animate__animated animate__zoomIn">
+        <div class="auth-header">
+            <div class="auth-icon"><i class="fas fa-lock"></i></div>
+            <h2>Secure Login</h2>
+            <p class="subtitle">Enter your credentials to access your vault</p>
+        </div>
         
         <form action="{{ url_for('login') }}" method="POST" class="auth-form">
-            <div class="form-group">
-                <label for="username">Username</label>
+            <div class="form-group group-animated">
                 <div class="input-with-icon">
                     <i class="fas fa-user"></i>
-                    <input type="text" id="username" name="username" placeholder="Enter username" required>
+                    <input type="text" id="username" name="username" placeholder="Username" required>
                 </div>
             </div>
             
-            <div class="form-group">
-                <label for="password">Password</label>
+            <div class="form-group group-animated" style="animation-delay: 0.1s;">
                 <div class="input-with-icon">
-                    <i class="fas fa-lock"></i>
-                    <input type="password" id="password" name="password" placeholder="Enter password" required>
+                    <i class="fas fa-key"></i>
+                    <input type="password" id="password" name="password" placeholder="Password" required>
                 </div>
             </div>
             
-            <button type="submit" class="btn btn-primary btn-block">
-                Login <i class="fas fa-arrow-right"></i>
+            <button type="submit" class="btn btn-primary btn-block btn-animated mt-2">
+                <span>Unlock Vault</span> <i class="fas fa-arrow-right"></i>
             </button>
         </form>
         
         <div class="auth-footer">
-            <p>Don't have an account? <a href="{{ url_for('register') }}">Register here</a></p>
+            <p>New to LockerPro? <a href="{{ url_for('register') }}" class="link-animated">Create an account</a></p>
         </div>
     </div>
 </div>
